@@ -10,7 +10,7 @@ import LoginButton from './LoginButton';
 import ProfileButton from './ProfileButton';
 
 
-const Header: NextPage = () => {
+const Header = () => {
     const { user, isLoading, error } = useUser()
     const [auth, setAuth] = React.useState(true);
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -45,6 +45,7 @@ const Header: NextPage = () => {
                             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
                                 Välkommen!
                             </Typography>
+
                             :
                             <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
                                 Du är utloggad
