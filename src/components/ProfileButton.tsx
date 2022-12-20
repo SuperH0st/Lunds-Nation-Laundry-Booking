@@ -8,8 +8,8 @@ const ProfileButton = () => {
         <Container maxWidth="lg">
             {user && (
                 <Box>
-                    <Button href="/profile" variant="outlined">
-                        Profile
+                    <Button fullWidth href="/profile" variant="outlined">
+                        Profil
                     </Button>
                 </Box>
             )}
