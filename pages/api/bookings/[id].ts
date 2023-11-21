@@ -12,20 +12,14 @@ const handler = withApiAuthRequired(withErrorHandler(async (req: NextApiRequest,
         throw new HttpError(HttpError.StatusCode.UNAUTHORIZED, "Unauthorized")
     }
     //Type needs to be solved here
-    const user = session.user
-
-    const bookingId: string = req.query.id as string
+    const user: string = req.query.id as string
 
     // connect to database
     await connect()
     switch (req.method) {
         case 'GET':
-            const booking = await bookingService.getBookingById(bookingId)
+            const booking = await bookingService.getBookingById(user)
             return res.status(200).json(booking)
-
-        case 'DELETE':
-            await bookingService.deleteBooking(bookingId, user.name)
-            return res.status(200).json({message: "MongooseBooking deleted"})
 
         default:
             throw new HttpError(HttpError.StatusCode.NOT_FOUND, "Request method not found")
